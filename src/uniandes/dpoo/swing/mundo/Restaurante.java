@@ -46,6 +46,16 @@ public class Restaurante
         return visitado;
     }
 
+    public void setNombre( String nombre )
+    {
+        this.nombre = nombre;
+    }
+
+    public void setCalificacion( int calificacion )
+    {
+        this.calificacion = calificacion;
+    }
+
     public void setVisitado( boolean visitado )
     {
         this.visitado = visitado;

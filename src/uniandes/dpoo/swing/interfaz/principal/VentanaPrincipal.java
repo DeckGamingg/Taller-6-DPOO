@@ -1,9 +1,16 @@
 package uniandes.dpoo.swing.interfaz.principal;
 
 import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.util.List;
 
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import uniandes.dpoo.swing.interfaz.agregar.VentanaAgregarRestaurante;
 import uniandes.dpoo.swing.interfaz.mapa.VentanaMapa;
@@ -64,7 +71,7 @@ public class VentanaPrincipal extends JFrame
         // Termina de configurar la ventana
         setTitle( "Restaurantes" );
         setDefaultCloseOperation( EXIT_ON_CLOSE );
-        setSize( 400, 600 );
+        setSize( 440, 620 );
         setLocationRelativeTo( null );
         setVisible( true );
     }
@@ -107,18 +114,96 @@ public class VentanaPrincipal extends JFrame
         mundo.agregarRestaurante( nuevo );
         actualizarRestaurantes( );
         pLista.seleccionarRestaurante( nuevo );
+        pDetalles.actualizarRestaurante( nuevo );
 
-        if( ventanaMapa != null && ventanaMapa.isVisible( ) )
+        restauranteActualizado( );
+    }
+
+    /**
+     * Edita el nombre, la calificación y el estado de visitado del restaurante seleccionado.
+     */
+    public void editarRestauranteSeleccionado( )
+    {
+        Restaurante seleccionado = pLista.getRestauranteSeleccionado( );
+
+        if( seleccionado == null )
         {
-            ventanaMapa.dispose( );
-            ventanaMapa = new VentanaMapa( this, mundo.getRestaurantes( true ) );
-            ventanaMapa.setVisible( true );
+            JOptionPane.showMessageDialog( this, "Debe seleccionar un restaurante para editarlo.", "Sin selección", JOptionPane.WARNING_MESSAGE );
+        }
+        else
+        {
+            JTextField txtNombre = new JTextField( seleccionado.getNombre( ), 15 );
+            JComboBox<String> cbbCalificacion = new JComboBox<String>( );
+            cbbCalificacion.addItem( "1" );
+            cbbCalificacion.addItem( "2" );
+            cbbCalificacion.addItem( "3" );
+            cbbCalificacion.addItem( "4" );
+            cbbCalificacion.addItem( "5" );
+            cbbCalificacion.setSelectedItem( String.valueOf( seleccionado.getCalificacion( ) ) );
+
+            JCheckBox chkVisitado = new JCheckBox( "Visitado" );
+            chkVisitado.setSelected( seleccionado.isVisitado( ) );
+
+            JPanel panel = new JPanel( new GridLayout( 3, 2, 5, 5 ) );
+            panel.add( new JLabel( "Nombre:" ) );
+            panel.add( txtNombre );
+            panel.add( new JLabel( "Calificación:" ) );
+            panel.add( cbbCalificacion );
+            panel.add( new JLabel( "Estado:" ) );
+            panel.add( chkVisitado );
+
+            int respuesta = JOptionPane.showConfirmDialog( this, panel, "Editar restaurante", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE );
+
+            if( respuesta == JOptionPane.OK_OPTION )
+            {
+                String nombre = txtNombre.getText( );
+
+                if( nombre == null || nombre.trim( ).length( ) == 0 )
+                {
+                    JOptionPane.showMessageDialog( this, "El nombre no puede quedar vacío.", "Dato faltante", JOptionPane.WARNING_MESSAGE );
+                }
+                else
+                {
+                    seleccionado.setNombre( nombre.trim( ) );
+                    seleccionado.setCalificacion( Integer.parseInt( ( String )cbbCalificacion.getSelectedItem( ) ) );
+                    seleccionado.setVisitado( chkVisitado.isSelected( ) );
+
+                    actualizarRestaurantes( );
+                    pLista.seleccionarRestaurante( seleccionado );
+                    pDetalles.actualizarRestaurante( seleccionado );
+                    restauranteActualizado( );
+                }
+            }
+        }
+    }
+
+    /**
+     * Elimina el restaurante que esté seleccionado actualmente.
+     */
+    public void eliminarRestauranteSeleccionado( )
+    {
+        Restaurante seleccionado = pLista.getRestauranteSeleccionado( );
+
+        if( seleccionado == null )
+        {
+            JOptionPane.showMessageDialog( this, "Debe seleccionar un restaurante para eliminarlo.", "Sin selección", JOptionPane.WARNING_MESSAGE );
+        }
+        else
+        {
+            int respuesta = JOptionPane.showConfirmDialog( this, "¿Seguro que desea eliminar el restaurante " + seleccionado.getNombre( ) + "?", "Confirmar eliminación", JOptionPane.YES_NO_OPTION );
+
+            if( respuesta == JOptionPane.YES_OPTION )
+            {
+                mundo.eliminarRestaurante( seleccionado );
+                actualizarRestaurantes( );
+                restauranteActualizado( );
+            }
         }
     }
 
     /**
      * Retorna una lista de los restaurantes.
-     * 
+     *
      * Si se quieren todos los restaurantes, 'completos' debe ser verdadero. De lo contrario, se retornan sólo los visitados.
      * @param completos Indica si se quieren todos los restaurantes o solo los ya visitados.
      * @return
@@ -141,6 +226,10 @@ public class VentanaPrincipal extends JFrame
             Restaurante primero = todos.get( 0 );
             pLista.seleccionarRestaurante( primero );
             pDetalles.actualizarRestaurante( primero );
+        }
+        else
+        {
+            pDetalles.actualizarRestaurante( null );
         }
     }
 

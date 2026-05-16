@@ -46,4 +46,14 @@ public class Diario
     {
         this.restaurantes.add( restaurante );
     }
+
+    /**
+     * Elimina un restaurante del diario.
+     * @param restaurante El restaurante que se quiere eliminar
+     */
+    public void eliminarRestaurante( Restaurante restaurante )
+    {
+        this.restaurantes.remove( restaurante );
+    }
 }
+

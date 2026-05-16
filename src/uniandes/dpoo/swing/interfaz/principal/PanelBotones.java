@@ -16,11 +16,23 @@ public class PanelBotones extends JPanel implements ActionListener
     private static final String NUEVO = "nuevo";
 
     /**
+     * El comando para editar el restaurante seleccionado
+     */
+    private static final String EDITAR = "editar";
+
+    /**
+     * El comando para eliminar el restaurante seleccionado
+     */
+    private static final String ELIMINAR = "eliminar";
+
+    /**
      * El comando para el botón para ver todos los restaurantes en el mapa
      */
     private static final String VER = "ver";
 
     private JButton butNuevo;
+    private JButton butEditar;
+    private JButton butEliminar;
     private JButton butVerTodos;
     private VentanaPrincipal ventanaPrincipal;
 
@@ -36,6 +48,18 @@ public class PanelBotones extends JPanel implements ActionListener
         butNuevo.addActionListener( this );
         add( butNuevo );
 
+        // Agrega el botón para editar el restaurante seleccionado
+        butEditar = new JButton( "Editar" );
+        butEditar.setActionCommand( EDITAR );
+        butEditar.addActionListener( this );
+        add( butEditar );
+
+        // Agrega el botón para eliminar el restaurante seleccionado
+        butEliminar = new JButton( "Eliminar" );
+        butEliminar.setActionCommand( ELIMINAR );
+        butEliminar.addActionListener( this );
+        add( butEliminar );
+
         // Agrega el botón para ver todos los restaurantes
         butVerTodos = new JButton( "Ver todos" );
         butVerTodos.setActionCommand( VER );
@@ -50,6 +74,14 @@ public class PanelBotones extends JPanel implements ActionListener
         if( comando.equals( NUEVO ) )
         {
             ventanaPrincipal.mostrarVetanaNuevoRestaurante( );
+        }
+        else if( comando.equals( EDITAR ) )
+        {
+            ventanaPrincipal.editarRestauranteSeleccionado( );
+        }
+        else if( comando.equals( ELIMINAR ) )
+        {
+            ventanaPrincipal.eliminarRestauranteSeleccionado( );
         }
         else if( comando.equals( VER ) )
         {

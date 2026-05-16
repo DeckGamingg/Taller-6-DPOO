@@ -2,7 +2,6 @@ package uniandes.dpoo.swing.interfaz.principal;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
@@ -35,15 +34,21 @@ public class PanelLista extends JPanel implements ListSelectionListener
      */
     private VentanaPrincipal ventanaPrincipal;
 
+    /**
+     * Sirve para evitar eventos mientras se refresca la lista
+     */
+    private boolean actualizandoLista;
+
     public PanelLista( VentanaPrincipal ventanaPrincipal )
     {
         this.ventanaPrincipal = ventanaPrincipal;
+        this.actualizandoLista = false;
         setBorder( BorderFactory.createCompoundBorder( new TitledBorder( "Restaurantes" ), BorderFactory.createEmptyBorder( 4, 4, 4, 4 ) ) );
         setLayout( new BorderLayout( ) );
 
         // Crea la lista con un modelo de datos en el que puede haber sólo restaurantes
-        dataModel = new DefaultListModel<>( );
-        listaDeRestaurantes = new JList<>( dataModel );
+        dataModel = new DefaultListModel<Restaurante>( );
+        listaDeRestaurantes = new JList<Restaurante>( dataModel );
         listaDeRestaurantes.setSelectionMode( ListSelectionModel.SINGLE_SELECTION );
         listaDeRestaurantes.setFont( new Font( "SansSerif", Font.PLAIN, 14 ) );
         listaDeRestaurantes.setFixedCellHeight( 24 );
@@ -59,29 +64,35 @@ public class PanelLista extends JPanel implements ListSelectionListener
 
     /**
      * Actualiza la lista de restaurantes que se muestran en la lista.
-     * 
+     *
      * Para esto, lo que se modifica es el model (y no el JList)
      * @param restaurantes
      */
     public void actualizarRestaurantes( List<Restaurante> restaurantes )
     {
-        List<Restaurante> nuevosRestaurantes = new ArrayList<Restaurante>( );
+        actualizandoLista = true;
+        dataModel.clear( );
+
         for( Restaurante q : restaurantes )
         {
-            if( !dataModel.contains( q ) )
-                nuevosRestaurantes.add( q );
+            dataModel.addElement( q );
         }
-        dataModel.addAll( nuevosRestaurantes );
+
+        actualizandoLista = false;
+        listaDeRestaurantes.repaint( );
     }
 
     @Override
     public void valueChanged( ListSelectionEvent e )
     {
-        // Revisa cuál es el restaurante seleccionado actualmente
-        Restaurante seleccionado = listaDeRestaurantes.getSelectedValue( );
+        if( !actualizandoLista && !e.getValueIsAdjusting( ) )
+        {
+            // Revisa cuál es el restaurante seleccionado actualmente
+            Restaurante seleccionado = listaDeRestaurantes.getSelectedValue( );
 
-        // Le envía la ventana principal el restaurante seleccionado para que se actualice el resto de la interfaz
-        this.ventanaPrincipal.cambiarRestauranteSeleccionado( seleccionado );
+            // Le envía la ventana principal el restaurante seleccionado para que se actualice el resto de la interfaz
+            this.ventanaPrincipal.cambiarRestauranteSeleccionado( seleccionado );
+        }
     }
 
     /**
@@ -91,6 +102,15 @@ public class PanelLista extends JPanel implements ListSelectionListener
     public void seleccionarRestaurante( Restaurante restaurante )
     {
         listaDeRestaurantes.setSelectedValue( restaurante, true );
+    }
+
+    /**
+     * Retorna el restaurante que está seleccionado actualmente.
+     * @return el restaurante seleccionado o null si no hay selección
+     */
+    public Restaurante getRestauranteSeleccionado( )
+    {
+        return listaDeRestaurantes.getSelectedValue( );
     }
 
 }
