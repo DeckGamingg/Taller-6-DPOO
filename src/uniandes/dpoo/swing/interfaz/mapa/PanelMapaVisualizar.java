@@ -28,6 +28,7 @@ public class PanelMapaVisualizar extends JPanel
 
     public PanelMapaVisualizar( )
     {
+        setLayout( new BorderLayout( ) );
         this.labMapa = new JLabel( new ImageIcon( "./imagenes/mapa.png" ) );
         labMapa.setBorder( new LineBorder( Color.DARK_GRAY ) );
         add( labMapa, BorderLayout.CENTER );
@@ -39,7 +40,18 @@ public class PanelMapaVisualizar extends JPanel
         super.paint( g );
         Graphics2D g2d = ( Graphics2D )g;
 
-     // TODO completar y hacer que se vean los nombres de todos los restaurantes en el mapa
+        // Dibuja el punto y el nombre de cada restaurante sobre el mapa
+        if( restaurantes != null )
+        {
+            g2d.setColor( Color.RED );
+            for( Restaurante restaurante : restaurantes )
+            {
+                int x = restaurante.getX( );
+                int y = restaurante.getY( );
+                g2d.fillOval( x - 3, y - 3, 7, 7 );
+                g2d.drawString( restaurante.getNombre( ), x + 5, y );
+            }
+        }
     }
 
     /**
@@ -48,15 +60,7 @@ public class PanelMapaVisualizar extends JPanel
      */
     public void actualizarMapa( List<Restaurante> nuevosRestaurantes )
     {
-        if( restaurantes != null )
-        {
-            this.restaurantes.clear( );
-            this.restaurantes.addAll( nuevosRestaurantes );
-        }
-        else
-        {
-            this.restaurantes = nuevosRestaurantes;
-        }
+        this.restaurantes = nuevosRestaurantes;
         repaint( );
     }
 }

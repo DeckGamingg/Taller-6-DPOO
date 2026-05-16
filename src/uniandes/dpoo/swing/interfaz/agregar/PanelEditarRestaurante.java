@@ -28,17 +28,37 @@ public class PanelEditarRestaurante extends JPanel
 
     public PanelEditarRestaurante( )
     {
+        setLayout( new GridLayout( 3, 1 ) );
+
         // Crea el campo para el nombre con una etiqueta al frente
-        // TODO completar
+        txtNombre = new JTextField( 12 );
+        JPanel panelNombre = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        panelNombre.add( new JLabel( "Nombre" ) );
+        panelNombre.add( txtNombre );
 
         // Crea el selector para la calificación con una etiqueta al frente
-        // TODO completar
+        cbbCalificacion = new JComboBox<String>( );
+        cbbCalificacion.addItem( "1" );
+        cbbCalificacion.addItem( "2" );
+        cbbCalificacion.addItem( "3" );
+        cbbCalificacion.addItem( "4" );
+        cbbCalificacion.addItem( "5" );
+        JPanel panelCalificacion = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        panelCalificacion.add( new JLabel( "Calificación" ) );
+        panelCalificacion.add( cbbCalificacion );
 
         // Crea el selector para indicar si ya ha sido visitado, con una etiqueta al frente
-        // TODO completar
+        cbbVisitado = new JComboBox<String>( );
+        cbbVisitado.addItem( "No" );
+        cbbVisitado.addItem( "Sí" );
+        JPanel panelVisitado = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        panelVisitado.add( new JLabel( "Visitado" ) );
+        panelVisitado.add( cbbVisitado );
 
         // Agregar todos los elementos al panel
-        // TODO completar
+        add( panelNombre );
+        add( panelCalificacion );
+        add( panelVisitado );
 
     }
 
@@ -48,8 +68,8 @@ public class PanelEditarRestaurante extends JPanel
      */
     public boolean getVisitado( )
     {
-        // TODO completar
-        return false;
+        String visitado = ( String )cbbVisitado.getSelectedItem( );
+        return visitado.equals( "Sí" );
     }
 
     /**
@@ -68,7 +88,6 @@ public class PanelEditarRestaurante extends JPanel
      */
     public String getNombre( )
     {
-        // TODO completar
-        return "";
+        return txtNombre.getText( );
     }
 }
