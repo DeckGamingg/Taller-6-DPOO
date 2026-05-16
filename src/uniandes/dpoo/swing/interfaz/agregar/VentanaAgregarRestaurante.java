@@ -3,6 +3,7 @@ package uniandes.dpoo.swing.interfaz.agregar;
 import java.awt.BorderLayout;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import uniandes.dpoo.swing.interfaz.principal.VentanaPrincipal;
@@ -66,8 +67,19 @@ public class VentanaAgregarRestaurante extends JFrame
         boolean visitado = panelDetalles.getVisitado( );
         int[] coordenadas = panelMapa.getCoordenadas( );
 
-        ventanaPrincipal.agregarRestaurante( nombre, calificacion, coordenadas[ 0 ], coordenadas[ 1 ], visitado );
-        dispose( );
+        if( nombre == null || nombre.trim( ).length( ) == 0 )
+        {
+            JOptionPane.showMessageDialog( this, "Debe escribir el nombre del restaurante.", "Dato faltante", JOptionPane.WARNING_MESSAGE );
+        }
+        else if( !panelMapa.tieneCoordenadas( ) )
+        {
+            JOptionPane.showMessageDialog( this, "Debe seleccionar la ubicación del restaurante haciendo click en el mapa.", "Ubicación faltante", JOptionPane.WARNING_MESSAGE );
+        }
+        else
+        {
+            ventanaPrincipal.agregarRestaurante( nombre.trim( ), calificacion, coordenadas[ 0 ], coordenadas[ 1 ], visitado );
+            dispose( );
+        }
     }
 
     /**

@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -29,35 +30,58 @@ public class PanelMapaAgregar extends JPanel implements MouseListener
      */
     private int y;
 
+    /**
+     * Indica si el usuario ya hizo click sobre el mapa
+     */
+    private boolean tieneCoordenadas;
+
     public PanelMapaAgregar( )
     {
-        this.labMapa = new JLabel( new ImageIcon( "./imagenes/mapa.png" ) );
+        setBorder( BorderFactory.createEmptyBorder( 8, 8, 4, 8 ) );
+
+        labMapa = new JLabel( new ImageIcon( "./imagenes/mapa.png" ) )
+        {
+            @Override
+            protected void paintComponent( Graphics g )
+            {
+                super.paintComponent( g );
+
+                if( tieneCoordenadas )
+                {
+                    Graphics2D g2d = ( Graphics2D )g;
+                    g2d.setColor( Color.RED );
+                    g2d.fillOval( x - 4, y - 4, 9, 9 );
+                    g2d.setColor( Color.WHITE );
+                    g2d.drawOval( x - 5, y - 5, 10, 10 );
+                }
+            }
+        };
+
         labMapa.setBorder( new LineBorder( Color.DARK_GRAY ) );
         labMapa.addMouseListener( this );
         add( labMapa );
 
         this.x = 0;
         this.y = 0;
+        this.tieneCoordenadas = false;
     }
 
     /**
      * Retorna las coordenadas del restaurante
-     * @return
+     * @return coordenadas en x y y
      */
     public int[] getCoordenadas( )
     {
         return new int[]{ x, y };
     }
 
-    @Override
-    public void paint( Graphics g )
+    /**
+     * Indica si el usuario ya seleccionó un punto del mapa
+     * @return true si ya seleccionó coordenadas
+     */
+    public boolean tieneCoordenadas( )
     {
-        super.paint( g );
-
-        // Pinta un círculo rojo en la posición designada para el restaurante
-        Graphics2D g2d = ( Graphics2D )g;
-        g2d.setColor( Color.red );
-        g2d.fillOval( x - 3, y - 3, 7, 7 );
+        return tieneCoordenadas;
     }
 
     @Override
@@ -65,7 +89,8 @@ public class PanelMapaAgregar extends JPanel implements MouseListener
     {
         this.x = e.getX( );
         this.y = e.getY( );
-        repaint( );
+        this.tieneCoordenadas = true;
+        labMapa.repaint( );
     }
 
     @Override

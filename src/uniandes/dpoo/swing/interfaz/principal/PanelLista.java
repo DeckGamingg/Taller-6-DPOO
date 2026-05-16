@@ -1,9 +1,11 @@
 package uniandes.dpoo.swing.interfaz.principal;
 
 import java.awt.BorderLayout;
+import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JList;
 import javax.swing.JPanel;
@@ -36,13 +38,15 @@ public class PanelLista extends JPanel implements ListSelectionListener
     public PanelLista( VentanaPrincipal ventanaPrincipal )
     {
         this.ventanaPrincipal = ventanaPrincipal;
-        setBorder( new TitledBorder( "Restaurantes" ) );
+        setBorder( BorderFactory.createCompoundBorder( new TitledBorder( "Restaurantes" ), BorderFactory.createEmptyBorder( 4, 4, 4, 4 ) ) );
         setLayout( new BorderLayout( ) );
 
         // Crea la lista con un modelo de datos en el que puede haber sólo restaurantes
         dataModel = new DefaultListModel<>( );
         listaDeRestaurantes = new JList<>( dataModel );
         listaDeRestaurantes.setSelectionMode( ListSelectionModel.SINGLE_SELECTION );
+        listaDeRestaurantes.setFont( new Font( "SansSerif", Font.PLAIN, 14 ) );
+        listaDeRestaurantes.setFixedCellHeight( 24 );
         listaDeRestaurantes.addListSelectionListener( this );
 
         // Crear un panel con barras de desplazamiento para la lista

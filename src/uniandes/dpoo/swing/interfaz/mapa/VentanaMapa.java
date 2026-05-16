@@ -10,6 +10,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
 
 import uniandes.dpoo.swing.interfaz.principal.VentanaPrincipal;
 import uniandes.dpoo.swing.mundo.Restaurante;
@@ -52,10 +53,11 @@ public class VentanaMapa extends JFrame implements ActionListener
         this.ventanaPrincipal = ventanaPrincipal;
         setLayout( new BorderLayout( ) );
 
-        // Agrega el panel donde se muestra el mapa
+        // Agrega el panel donde se muestra el mapa dentro de un JScrollPane para poder desplazarse si hace falta
         panelMapa = new PanelMapaVisualizar( );
         panelMapa.actualizarMapa( restaurantes );
-        add( panelMapa, BorderLayout.CENTER );
+        JScrollPane scrollMapa = new JScrollPane( panelMapa );
+        add( scrollMapa, BorderLayout.CENTER );
 
         // Agrega el panel con los RadioButtons y los configura
         radioTodos = new JRadioButton( "Todos" );
@@ -78,8 +80,8 @@ public class VentanaMapa extends JFrame implements ActionListener
 
         // Termina de configurar la ventana y la muestra
         setTitle( "Mapa" );
-        pack( );
-        setResizable( false );
+        setSize( 540, 620 );
+        setResizable( true );
         setDefaultCloseOperation( DISPOSE_ON_CLOSE );
         setLocationRelativeTo( null );
     }
@@ -98,4 +100,18 @@ public class VentanaMapa extends JFrame implements ActionListener
         }
     }
 
+    /**
+     * Actualiza el mapa según la opción seleccionada actualmente
+     */
+    public void actualizarRestaurantes( )
+    {
+        if( radioVisitados.isSelected( ) )
+        {
+            panelMapa.actualizarMapa( ventanaPrincipal.getRestaurantes( false ) );
+        }
+        else
+        {
+            panelMapa.actualizarMapa( ventanaPrincipal.getRestaurantes( true ) );
+        }
+    }
 }

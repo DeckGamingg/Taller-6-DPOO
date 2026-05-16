@@ -10,7 +10,7 @@ public class Restaurante
 
     private int coordenadaY;
 
-    public boolean visitado;
+    private boolean visitado;
 
     public Restaurante( String nombre, int calificacion, int x, int y, boolean visitado )
     {
@@ -46,10 +46,14 @@ public class Restaurante
         return visitado;
     }
 
+    public void setVisitado( boolean visitado )
+    {
+        this.visitado = visitado;
+    }
+
     @Override
     public String toString( )
     {
         return nombre;
     }
-
 }
