@@ -53,7 +53,8 @@ public class VentanaMapa extends JFrame implements ActionListener
         this.ventanaPrincipal = ventanaPrincipal;
         setLayout( new BorderLayout( ) );
 
-        // Agrega el panel donde se muestra el mapa dentro de un JScrollPane para poder desplazarse si hace falta
+        // Agrega el panel donde se muestra el mapa dentro de un JScrollPane.
+        // El zoom se maneja con la rueda del mouse y el desplazamiento con las barras del scroll.
         panelMapa = new PanelMapaVisualizar( );
         panelMapa.actualizarMapa( restaurantes );
         JScrollPane scrollMapa = new JScrollPane( panelMapa );
@@ -80,7 +81,7 @@ public class VentanaMapa extends JFrame implements ActionListener
 
         // Termina de configurar la ventana y la muestra
         setTitle( "Mapa" );
-        setSize( 540, 620 );
+        setSize( 620, 700 );
         setResizable( true );
         setDefaultCloseOperation( DISPOSE_ON_CLOSE );
         setLocationRelativeTo( null );
