@@ -55,7 +55,7 @@ public class VentanaPrincipal extends JFrame
         pLista = new PanelLista( this );
         add( pLista, BorderLayout.CENTER );
 
-        pDetalles = new PanelDetallesRestaurante( );
+        pDetalles = new PanelDetallesRestaurante( this );
         add( pDetalles, BorderLayout.SOUTH );
 
         // Actualiza los restaurantes que se muestran
@@ -151,6 +151,18 @@ public class VentanaPrincipal extends JFrame
     public void cambiarRestauranteSeleccionado( Restaurante seleccionado )
     {
         pDetalles.actualizarRestaurante( seleccionado );
+    }
+
+    /**
+     * Se llama cuando se modifica algún dato del restaurante seleccionado desde la interfaz.
+     * Por ahora se usa para refrescar el mapa si está abierto.
+     */
+    public void restauranteActualizado( )
+    {
+        if( ventanaMapa != null && ventanaMapa.isVisible( ) )
+        {
+            ventanaMapa.actualizarRestaurantes( );
+        }
     }
 
     /**
