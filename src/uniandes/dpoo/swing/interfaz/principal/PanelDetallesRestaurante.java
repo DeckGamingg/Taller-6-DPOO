@@ -12,6 +12,7 @@ import java.awt.event.MouseMotionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JCheckBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import uniandes.dpoo.swing.mundo.Restaurante;
@@ -191,10 +192,25 @@ public class PanelDetallesRestaurante extends JPanel implements ActionListener, 
         if( restauranteActual != null )
         {
             int nuevaCalificacion = calcularCalificacion( e.getX( ) );
-            restauranteActual.setCalificacion( nuevaCalificacion );
-            calificacionActual = nuevaCalificacion;
-            labCalificacion.setText( construirEstrellas( nuevaCalificacion ) );
-            ventanaPrincipal.restauranteActualizado( );
+
+            int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Quieres cambiar la puntuación a " + nuevaCalificacion + " estrellas?",
+                "Confirmar cambio de puntuación",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if( respuesta == JOptionPane.YES_OPTION )
+            {
+                restauranteActual.setCalificacion( nuevaCalificacion );
+                calificacionActual = nuevaCalificacion;
+                labCalificacion.setText( construirEstrellas( nuevaCalificacion ) );
+                ventanaPrincipal.restauranteActualizado( );
+            }
+            else
+            {
+                labCalificacion.setText( construirEstrellas( calificacionActual ) );
+            }
         }
     }
 
