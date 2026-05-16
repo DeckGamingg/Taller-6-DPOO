@@ -15,6 +15,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import javax.swing.SwingUtilities;
+
 import uniandes.dpoo.swing.mundo.Restaurante;
 
 @SuppressWarnings("serial")
@@ -194,11 +196,11 @@ public class PanelDetallesRestaurante extends JPanel implements ActionListener, 
             int nuevaCalificacion = calcularCalificacion( e.getX( ) );
 
             int respuesta = JOptionPane.showConfirmDialog(
-                this,
-                "¿Quieres cambiar la puntuación a " + nuevaCalificacion + " estrellas?",
-                "Confirmar cambio de puntuación",
-                JOptionPane.YES_NO_OPTION
-            );
+            	    SwingUtilities.getWindowAncestor( this ),
+            	    "¿Quieres cambiar la puntuación a " + nuevaCalificacion + " estrellas?",
+            	    "Confirmar cambio de puntuación",
+            	    JOptionPane.YES_NO_OPTION
+            	);
 
             if( respuesta == JOptionPane.YES_OPTION )
             {
